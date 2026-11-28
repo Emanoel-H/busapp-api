@@ -23,8 +23,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 @DataJpaTest(properties = "spring.jpa.hibernate.ddl-auto=create-drop")
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
@@ -122,9 +120,6 @@ public class BusTicketRepositoryTest {
     @Test
     @DisplayName("findByCode must return empty when the given code does not exist")
     void findByNonExistingCode_returnsEmpty(){
-        BusTicketRepository repositoryMock = mock(BusTicketRepository.class);
-        when(repositoryMock.findByCode("TICKET0000")).thenReturn(Optional.empty());
-
         Optional<BusTicket> found = repository.findByCode("TICKET0000");
 
         assertThat(found).isEmpty();
