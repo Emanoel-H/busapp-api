@@ -185,7 +185,7 @@ public class BusCompanyServiceTest {
     }
 
     @Test
-    @DisplayName("Should throw FORBIDDEN when a forbidden company tries to delete another's company")
+    @DisplayName("Should throw FORBIDDEN when a forbidden company tries to search for another company")
     void findCompany_otherCompany_forbidden(){
         when(repository.findById(1L)).thenReturn(Optional.of(busCompany));
 
