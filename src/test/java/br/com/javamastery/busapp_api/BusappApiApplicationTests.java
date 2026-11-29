@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
 
@@ -11,6 +12,7 @@ import org.testcontainers.utility.DockerImageName;
 		"jwt.secret=chave-de-teste-com-mais-de-32-caracteres-123",
 		"jwt.expiration=3600000"
 })
+@Testcontainers
 class BusappApiApplicationTests {
 
 	@Container
