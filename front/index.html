@@ -1,10 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8"/>
-    <meta title="Busapp Api"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BusApp</title>
 </head>
 <body>
+    <main>
+        <section id="login-section" hidden>
+            <form id="login-form">
+                <label>
+                    Email
+                    <input type="email" id="email" autocomplete="username" required />
+                </label>
 
+                <label>
+                    Senha
+                    <input type="password" id="password" autocomplete="current-password" required />
+                </label>
+
+                <button type="submit">Entrar</button>
+            </form>
+        </section>
+
+        <section id="trips-section">
+            <ul id="trips"></ul>
+            <p id="trips-message" class="message" role="status"></p>
+        </section>
+        <script type="module" src="app.js"></script>
+    </main>
 </body>
 </html>
