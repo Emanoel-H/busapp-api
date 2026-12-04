@@ -45,6 +45,7 @@ public class AuthService {
                 .token(jwtService.generateToken(company.getEmail(), "COMPANY"))
                 .email(company.getEmail())
                 .role("COMPANY")
+                .id(company.getId())
                 .build();
     }
 }
