@@ -36,6 +36,7 @@ public class AuthService {
                 .token(jwtService.generateToken(traveler.getEmail(), "TRAVELER"))
                 .email(traveler.getEmail())
                 .role("TRAVELER")
+                .id(traveler.getId())
                 .build();
     }
 
