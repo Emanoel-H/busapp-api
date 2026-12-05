@@ -1,1 +1,2 @@
-console.log("app.js carregou");
+const loginSection = document.getElementById("login-section");
+loginSection.hidden = false;
