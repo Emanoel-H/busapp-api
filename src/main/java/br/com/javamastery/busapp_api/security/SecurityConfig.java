@@ -58,7 +58,8 @@ public class SecurityConfig {
                 "http://localhost:4200",
                 "http://localhost:5173",
                 "http://localhost:5500",
-                "http://127.0.0.1:5500"));
+                "http://127.0.0.1:5500",
+                "http://localhost:63342"));
 
         config.setAllowedMethods(List.of("POST", "PUT", "GET", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
