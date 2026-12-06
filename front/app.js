@@ -3,9 +3,17 @@ loginSection.hidden = false;
 
 const loginForm = document.getElementById("login-form");
 
-loginForm.addEventListener("submit", (event) => {
+loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
-    
+
+    const response = await fetch("http://localhost:8080/auth/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email: email, password: password})
+    });
+
+    console.log(response.status);
+    console.log(await response.text());
 })
