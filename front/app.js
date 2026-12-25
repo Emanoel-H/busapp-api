@@ -35,5 +35,10 @@ loginForm.addEventListener("submit", async (event) => {
     });
 
     const text = await response.text();
-    console.log(response.status);
+
+    if (!response.ok) {
+        console.log("Login falhou:", response.status);
+        return
+    }
+    
 })
