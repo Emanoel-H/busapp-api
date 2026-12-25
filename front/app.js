@@ -40,5 +40,8 @@ loginForm.addEventListener("submit", async (event) => {
         console.log("Login falhou:", response.status);
         return
     }
+
+    sessionStorage.setItem(SESSION_KEY, text);
     
+    showSession();
 })
