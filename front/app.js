@@ -2,7 +2,7 @@ const SESSION_KEY = "busapp.session";
 
 const loginSection = document.getElementById("login-section");
 const sessionBox = document.getElementById("session");
-const sectionInfo = document.getElementById("section-info");
+const sessionInfo = document.getElementById("session-info");
 
 function showSection() {
     const saved = sessionStorage.getItem(SESSION_KEY);
@@ -14,7 +14,7 @@ function showSection() {
     }
 
     const session = JSON.parse(saved);
-    sectionInfo.textContent = session.email + " (" + session.role + ")";
+    sessionInfo.textContent = session.email + " (" + session.role + ")";
     sessionBox.hidden = false;
     loginSection.hidden = true;
 }
