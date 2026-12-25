@@ -5,6 +5,10 @@ const sectionBox = document.getElementById("section");
 const sectionInfo = document.getElementById("section-info");
 loginSection.hidden = false;
 
+function showSection() {
+    
+}
+
 const loginForm = document.getElementById("login-form");
 
 loginForm.addEventListener("submit", async (event) => {
