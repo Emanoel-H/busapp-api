@@ -1,3 +1,4 @@
+const SESSION_KEY = "busapp.session";
 const loginSection = document.getElementById("login-section");
 loginSection.hidden = false;
 
