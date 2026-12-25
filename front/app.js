@@ -19,6 +19,8 @@ function showSection() {
     loginSection.hidden = true;
 }
 
+showSection();
+
 const loginForm = document.getElementById("login-form");
 
 loginForm.addEventListener("submit", async (event) => {
