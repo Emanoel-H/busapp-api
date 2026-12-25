@@ -4,7 +4,7 @@ const loginSection = document.getElementById("login-section");
 const sessionBox = document.getElementById("session");
 const sessionInfo = document.getElementById("session-info");
 
-function showSection() {
+function showSession() {
     const saved = sessionStorage.getItem(SESSION_KEY);
 
     if (saved === null) {
@@ -19,7 +19,7 @@ function showSection() {
     loginSection.hidden = true;
 }
 
-showSection();
+showSession();
 
 const loginForm = document.getElementById("login-form");
 
