@@ -3,10 +3,20 @@ const SESSION_KEY = "busapp.session";
 const loginSection = document.getElementById("login-section");
 const sectionBox = document.getElementById("section");
 const sectionInfo = document.getElementById("section-info");
-loginSection.hidden = false;
 
 function showSection() {
-    
+    const saved = sessionStorage.getItem(SESSION_KEY);
+
+    if (saved === null) {
+        sectionBox.hidden = true;
+        loginSection.hidden = false;
+        return;
+    }
+
+    const session = JSON.parse(saved);
+    sectionInfo.textContent = session.email + " (" + session.role + ")";
+    sectionBox.hidden = false;
+    loginSection.hidden = true;
 }
 
 const loginForm = document.getElementById("login-form");
