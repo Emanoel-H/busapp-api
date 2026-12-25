@@ -34,6 +34,6 @@ loginForm.addEventListener("submit", async (event) => {
         body: JSON.stringify({email: email, password: password})
     });
 
+    const text = await response.text();
     console.log(response.status);
-    console.log(await response.text());
 })
