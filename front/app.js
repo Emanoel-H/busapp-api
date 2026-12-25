@@ -19,6 +19,13 @@ function showSession() {
     loginSection.hidden = true;
 }
 
+const logoutButton = document.getElementById("logout-button");
+
+logoutButton.addEventListener("click", () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    showSession();
+})
+
 showSession();
 
 const loginForm = document.getElementById("login-form");
@@ -42,6 +49,6 @@ loginForm.addEventListener("submit", async (event) => {
     }
 
     sessionStorage.setItem(SESSION_KEY, text);
-    
+
     showSession();
 })
