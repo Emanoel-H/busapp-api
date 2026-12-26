@@ -54,3 +54,8 @@ loginForm.addEventListener("submit", async (event) => {
 })
 
 const loginError = document.getElementById("login-error");
+
+function showLoginError(message) {
+    loginError.textContent = message;
+    loginError.hidden = false;
+}
