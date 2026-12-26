@@ -43,8 +43,10 @@ loginForm.addEventListener("submit", async (event) => {
 
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
+
+    let response;
     
-    const response = await fetch("http://localhost:8080/auth/login", {
+    response = await fetch("http://localhost:8080/auth/login", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({email: email, password: password})
