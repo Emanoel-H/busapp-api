@@ -45,12 +45,16 @@ loginForm.addEventListener("submit", async (event) => {
     const password = document.getElementById("password").value;
 
     let response;
-    
-    response = await fetch("http://localhost:8080/auth/login", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({email: email, password: password})
-    });
+    try{
+        response = await fetch("http://localhost:8080/auth/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({email: email, password: password})
+        });
+    }catch{
+        showLoginError("A API não respondeu.");
+        return;
+    }
 
     const text = await response.text();
 
