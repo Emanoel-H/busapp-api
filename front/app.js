@@ -52,3 +52,5 @@ loginForm.addEventListener("submit", async (event) => {
 
     showSession();
 })
+
+const loginError = document.getElementById("login-error");
