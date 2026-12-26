@@ -58,6 +58,11 @@ loginForm.addEventListener("submit", async (event) => {
 
     const text = await response.text();
 
+    if (response.status === 401) {
+        showLoginError("E-mail ou Senha incorretos.");
+        return;
+    }
+
     if (!response.ok) {
         console.log("Login falhou:", response.status);
         return
