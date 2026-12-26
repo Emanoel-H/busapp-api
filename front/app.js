@@ -51,7 +51,7 @@ loginForm.addEventListener("submit", async (event) => {
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({email: email, password: password})
         });
-    }catch{
+    }catch(error){
         showLoginError("A API não respondeu.");
         return;
     }
