@@ -3,6 +3,12 @@ const SESSION_KEY = "busapp.session";
 const loginSection = document.getElementById("login-section");
 const sessionBox = document.getElementById("session");
 const sessionInfo = document.getElementById("session-info");
+const loginError = document.getElementById("login-error");
+
+function showLoginError(message) {
+    loginError.textContent = message;
+    loginError.hidden = false;
+}
 
 function showSession() {
     const saved = sessionStorage.getItem(SESSION_KEY);
@@ -32,9 +38,12 @@ const loginForm = document.getElementById("login-form");
 
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    loginError.hidden = false;
+
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
-
+    
     const response = await fetch("http://localhost:8080/auth/login", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
@@ -52,10 +61,3 @@ loginForm.addEventListener("submit", async (event) => {
 
     showSession();
 })
-
-const loginError = document.getElementById("login-error");
-
-function showLoginError(message) {
-    loginError.textContent = message;
-    loginError.hidden = false;
-}
