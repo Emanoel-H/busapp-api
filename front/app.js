@@ -75,3 +75,7 @@ loginForm.addEventListener("submit", async (event) => {
 
 const tripsList = document.getElementById("trips");
 const tripsMessage = document.getElementById("trips-message");
+
+async function loadTrips(){
+    
+}
