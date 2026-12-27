@@ -64,7 +64,7 @@ loginForm.addEventListener("submit", async (event) => {
     }
 
     if (!response.ok) {
-        console.log("Não foi possível entrar (erro ", response.status+").");
+        showLoginError("Não foi possível entrar (erro ", response.status+").");
         return
     }
 
