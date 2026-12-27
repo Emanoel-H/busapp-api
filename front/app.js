@@ -78,4 +78,26 @@ const tripsMessage = document.getElementById("trips-message");
 
 async function loadTrips(){
     tripsMessage.textContent = "Carregando viagens...";
+
+    let response;
+    try{
+        response = await fetch("http://localhost:8080/trips");
+    }catch(error){
+        tripsMessage.textContent = "A API não respondeu.";
+        return;
+    }
+
+    if (response.status === 404) {
+        tripsMessage.textContent = "Nenhuma viagem foi cadastrada ainda.";
+        return;
+    }
+
+    if (!response.ok) {
+        tripsMessage.textContent = "Não foi possível carregar as viagens (erro ", response.status+").";
+        return
+    }
+
+    const trips = await response.json();
+    tripsMessage.textContent = "";
+    console.log(trips);
 }
