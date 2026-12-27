@@ -101,3 +101,5 @@ async function loadTrips(){
     tripsMessage.textContent = "";
     console.log(trips);
 }
+
+loadTrips();
