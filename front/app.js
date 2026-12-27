@@ -103,7 +103,17 @@ async function loadTrips(){
 }
 
 function renderTrips(trips){
+    tripsList.replaceChildren();
 
+    for (trip in trips){
+        const item = document.createElement("li");
+
+        item.textContent = trip.busCompany + ": " +
+                            trip.originCity + " para " + trip.destinationCity +
+                            ", saída às " + trip.departureTime.slice(0, 5) +
+                            ", " + trip.price.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+        tripsList.append(item);
+    }
 }
 
 loadTrips();
