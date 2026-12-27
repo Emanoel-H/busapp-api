@@ -102,4 +102,8 @@ async function loadTrips(){
     console.log(trips);
 }
 
+function renderTrips(trips){
+
+}
+
 loadTrips();
