@@ -77,5 +77,5 @@ const tripsList = document.getElementById("trips");
 const tripsMessage = document.getElementById("trips-message");
 
 async function loadTrips(){
-    
+    tripsMessage.textContent = "Carregando viagens...";
 }
