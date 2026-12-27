@@ -39,7 +39,7 @@ const loginForm = document.getElementById("login-form");
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    loginError.hidden = false;
+    loginError.hidden = true;
 
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
