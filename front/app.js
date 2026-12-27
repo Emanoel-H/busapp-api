@@ -72,3 +72,5 @@ loginForm.addEventListener("submit", async (event) => {
 
     showSession();
 })
+
+const tripsList = document.getElementById("trips");
