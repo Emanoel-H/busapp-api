@@ -99,7 +99,7 @@ async function loadTrips(){
 
     const trips = await response.json();
     tripsMessage.textContent = "";
-    console.log(trips);
+    renderTrips(trips);
 }
 
 function renderTrips(trips){
