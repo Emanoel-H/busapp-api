@@ -105,7 +105,7 @@ async function loadTrips(){
 function renderTrips(trips){
     tripsList.replaceChildren();
 
-    for (trip in trips){
+    for (const trip in trips){
         const item = document.createElement("li");
 
         item.textContent = trip.busCompany + ": " +
