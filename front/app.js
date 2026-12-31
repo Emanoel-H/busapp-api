@@ -115,3 +115,7 @@ function renderTrips(trips){
 }
 
 loadTrips();
+
+function getSession(){
+
+}
