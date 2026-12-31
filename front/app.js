@@ -12,6 +12,7 @@ const loginForm = document.getElementById("login-form");
 const purchaseBox = document.getElementById("purchase-box");
 const purchaseMessage = document.getElementById("purchase-message");
 const travelDate = document.getElementById("travel-date");
+const tripsSection = document.getElementById("trips-section");
 
 function showLoginError(message) {
     loginError.textContent = message;
@@ -39,6 +40,7 @@ logoutButton.addEventListener("click", () => {
     sessionStorage.removeItem(SESSION_KEY);
     showSession();
     loadTrips();
+    tripsSection.hidden = true;
 })
 
 showSession();
