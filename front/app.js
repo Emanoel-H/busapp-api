@@ -105,6 +105,8 @@ async function loadTrips(){
 }
 
 function renderTrips(trips){
+    const session = getSession();
+    
     tripsList.replaceChildren();
 
     for (const trip of trips){
