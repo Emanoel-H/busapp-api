@@ -82,7 +82,7 @@ async function loadTrips(){
 
     let response;
     try{
-        response = await fetch("http://localhost:8080/trips");
+        response = await fetch(API_URL + "/trips");
     }catch(error){
         tripsMessage.textContent = "A API não respondeu.";
         return;
