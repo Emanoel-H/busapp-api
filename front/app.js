@@ -46,6 +46,7 @@ logoutButton.addEventListener("click", () => {
 showSession();
 
 loginForm.addEventListener("submit", async (event) => {
+    tripsSection.hidden = false;
     event.preventDefault();
 
     loginError.hidden = true;
