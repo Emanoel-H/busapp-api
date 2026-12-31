@@ -154,7 +154,7 @@ async function buyTicket(trip){
         response = await fetch(API_URL + "/tickets", {
             method: "POST",
             headers: {"Content-Type": "application/json",
-                      "Authoriaztion": "Bearer " + session.token},
+                      "Authorization": "Bearer " + session.token},
             body: JSON.stringify({
                 traveler_id: session.id,
                 trip_code: trip.code,
