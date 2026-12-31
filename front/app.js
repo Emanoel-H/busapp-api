@@ -16,15 +16,14 @@ function showLoginError(message) {
 }
 
 function showSession() {
-    const saved = sessionStorage.getItem(SESSION_KEY);
+    const session = getSession();
 
-    if (saved === null) {
+    if (session === null) {
         sessionBox.hidden = true;
         loginSection.hidden = false;
         return;
     }
 
-    const session = JSON.parse(saved);
     sessionInfo.textContent = session.email + " (" + session.role + ")";
     sessionBox.hidden = false;
     loginSection.hidden = true;
