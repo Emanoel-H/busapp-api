@@ -117,5 +117,11 @@ function renderTrips(trips){
 loadTrips();
 
 function getSession(){
+    const session = sessionStorage.getItem(SESSION_KEY);
 
+    if (session === null) {
+        return null;
+    }
+
+    return JSON.parse(session);
 }
