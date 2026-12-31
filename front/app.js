@@ -140,3 +140,7 @@ function getSession(){
 
     return JSON.parse(saved);
 }
+
+function buyTicket(){
+    
+}
