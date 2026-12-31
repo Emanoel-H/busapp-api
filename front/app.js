@@ -21,6 +21,8 @@ function showLoginError(message) {
 function showSession() {
     const session = getSession();
 
+    purchaseBox.hidden = session === null || session.role !== "TRAVELER";
+
     if (session === null) {
         sessionBox.hidden = true;
         loginSection.hidden = false;
