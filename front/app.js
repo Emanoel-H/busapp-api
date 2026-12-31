@@ -9,6 +9,7 @@ const tripsList = document.getElementById("trips");
 const tripsMessage = document.getElementById("trips-message");
 const logoutButton = document.getElementById("logout-button");
 const loginForm = document.getElementById("login-form");
+const purchaseBox = document.getElementById("purchase-box");
 
 function showLoginError(message) {
     loginError.textContent = message;
