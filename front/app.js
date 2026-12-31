@@ -76,6 +76,7 @@ loginForm.addEventListener("submit", async (event) => {
     sessionStorage.setItem(SESSION_KEY, text);
 
     showSession();
+    loadTrips();
 })
 
 async function loadTrips(){
@@ -128,8 +129,6 @@ function renderTrips(trips){
         tripsList.append(item);
     }
 }
-
-loadTrips();
 
 function getSession(){
     const saved = sessionStorage.getItem(SESSION_KEY);
