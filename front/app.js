@@ -5,6 +5,10 @@ const loginSection = document.getElementById("login-section");
 const sessionBox = document.getElementById("session");
 const sessionInfo = document.getElementById("session-info");
 const loginError = document.getElementById("login-error");
+const tripsList = document.getElementById("trips");
+const tripsMessage = document.getElementById("trips-message");
+const logoutButton = document.getElementById("logout-button");
+const loginForm = document.getElementById("login-form");
 
 function showLoginError(message) {
     loginError.textContent = message;
@@ -26,16 +30,12 @@ function showSession() {
     loginSection.hidden = true;
 }
 
-const logoutButton = document.getElementById("logout-button");
-
 logoutButton.addEventListener("click", () => {
     sessionStorage.removeItem(SESSION_KEY);
     showSession();
 })
 
 showSession();
-
-const loginForm = document.getElementById("login-form");
 
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -73,9 +73,6 @@ loginForm.addEventListener("submit", async (event) => {
 
     showSession();
 })
-
-const tripsList = document.getElementById("trips");
-const tripsMessage = document.getElementById("trips-message");
 
 async function loadTrips(){
     tripsMessage.textContent = "Carregando viagens...";
