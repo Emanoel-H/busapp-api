@@ -161,7 +161,7 @@ async function buyTicket(trip){
                 departure_date: travelDate.value})
         });
     }catch(error){
-        showLoginError("A API não respondeu.");
+        purchaseMessage.textContent = "A API não respondeu.";
         return;
     }
 
