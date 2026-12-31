@@ -37,6 +37,7 @@ function showSession() {
 logoutButton.addEventListener("click", () => {
     sessionStorage.removeItem(SESSION_KEY);
     showSession();
+    loadTrips();
 })
 
 showSession();
