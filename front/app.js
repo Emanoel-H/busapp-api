@@ -141,6 +141,35 @@ function getSession(){
     return JSON.parse(saved);
 }
 
-function buyTicket(){
-    
+async function buyTicket(trip){
+    const session = getSession();
+
+    if (travelDate.value === ""){
+        purchaseMessage.textContent = "Escolha a data da viagem";
+        return;
+    }
+
+    let response;
+    try{
+        response = await fetch(API_URL + "/tickets", {
+            method: "POST",
+            headers: {"Content-Type": "application/json",
+                      "Authoriaztion": "Bearer " + session.token},
+            body: JSON.stringify({
+                traveler_id: session.id,
+                trip_code: trip.code,
+                departure_date: travelDate.value})
+        });
+    }catch(error){
+        showLoginError("A API não respondeu.");
+        return;
+    }
+
+    if (!response.ok) {
+        purchaseMessage.textContent = "Não foi possível comprar (erro "+ response.status+").";
+        return;
+    }
+
+    const ticket = await response.json();
+    purchaseMessage.textContent = "Passagem comprada! Código: " + ticket.code;
 }
