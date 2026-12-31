@@ -158,7 +158,7 @@ async function buyTicket(trip){
             body: JSON.stringify({
                 traveler_id: session.id,
                 trip_code: trip.code,
-                departure_date: travelDate.value})
+                departureDate: travelDate.value})
         });
     }catch(error){
         purchaseMessage.textContent = "A API não respondeu.";
