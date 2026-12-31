@@ -10,6 +10,8 @@ const tripsMessage = document.getElementById("trips-message");
 const logoutButton = document.getElementById("logout-button");
 const loginForm = document.getElementById("login-form");
 const purchaseBox = document.getElementById("purchase-box");
+const purchaseMessage = document.getElementById("purchase-message");
+
 
 function showLoginError(message) {
     loginError.textContent = message;
