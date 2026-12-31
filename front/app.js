@@ -121,7 +121,7 @@ function renderTrips(trips){
             const buyButton = document.createElement("button");
             buyButton.type = "button";
             buyButton.textContent = "Comprar";
-            buyButton.addEventListener("click", () => {})
+            buyButton.addEventListener("click", () => buyTicket(trip));
             item.append(buyButton);
         }
 
