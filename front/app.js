@@ -93,7 +93,7 @@ async function loadTrips(){
     }
 
     if (!response.ok) {
-        tripsMessage.textContent = "Não foi possível carregar as viagens (erro ", response.status+").";
+        tripsMessage.textContent = "Não foi possível carregar as viagens (erro "+ response.status+").";
         return
     }
 
