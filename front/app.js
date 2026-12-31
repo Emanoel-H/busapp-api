@@ -16,6 +16,7 @@ const travelDate = document.getElementById("travel-date");
 function showLoginError(message) {
     loginError.textContent = message;
     loginError.hidden = false;
+    showSession();
 }
 
 function showSession() {
