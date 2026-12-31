@@ -1,4 +1,5 @@
 const SESSION_KEY = "busapp.session";
+const API_URL = "http://localhost:8080";
 
 const loginSection = document.getElementById("login-section");
 const sessionBox = document.getElementById("session");
