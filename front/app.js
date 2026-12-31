@@ -11,7 +11,7 @@ const logoutButton = document.getElementById("logout-button");
 const loginForm = document.getElementById("login-form");
 const purchaseBox = document.getElementById("purchase-box");
 const purchaseMessage = document.getElementById("purchase-message");
-
+const travelDate = document.getElementById("travel-date");
 
 function showLoginError(message) {
     loginError.textContent = message;
