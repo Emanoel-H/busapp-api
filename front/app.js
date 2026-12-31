@@ -106,7 +106,7 @@ async function loadTrips(){
 
 function renderTrips(trips){
     const session = getSession();
-    
+
     tripsList.replaceChildren();
 
     for (const trip of trips){
@@ -116,6 +116,15 @@ function renderTrips(trips){
                             trip.originCity + " para " + trip.destinationCity +
                             ", saída às " + trip.departureTime.slice(0, 5) +
                             ", " + trip.price.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+
+        if (session !== null && session.role === "TRAVELER") {
+            const buyButton = document.createElement("button");
+            buyButton.type = "button";
+            buyButton.textContent = "Comprar";
+            buyButton.addEventListener("click", () => {})
+            item.append(buyButton);
+        }
+
         tripsList.append(item);
     }
 }
