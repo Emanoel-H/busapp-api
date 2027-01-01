@@ -177,3 +177,18 @@ async function buyTicket(trip){
     const ticket = await response.json();
     purchaseMessage.textContent = "Passagem comprada! Código: " + ticket.code;
 }
+
+async function readApiMessage(response){
+    const text = await response.text();
+
+    if(text === ""){
+        return "";
+    }
+
+    try{
+        const data = JSON.parse(text);
+        return data.Message || "";
+    }catch(error){
+        return "";
+    }
+}
