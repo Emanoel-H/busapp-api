@@ -169,6 +169,14 @@ async function buyTicket(trip){
         return;
     }
 
+    if (response.status === 401) {
+        sessionStorage.removeItem(SESSION_KEY);
+        showSession();
+        loadTrips();
+        showLoginError("Sua sessão expirou. Tente novamente");
+        return;
+    }
+
     if (!response.ok) {
         purchaseMessage.textContent = "Não foi possível comprar (erro "+ response.status+").";
         return;
