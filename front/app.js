@@ -147,6 +147,7 @@ function getSession(){
 
 async function buyTicket(trip){
     const session = getSession();
+    purchaseMessage.textContent = "";
 
     if (travelDate.value === ""){
         purchaseMessage.textContent = "Escolha a data da viagem";
@@ -179,7 +180,7 @@ async function buyTicket(trip){
 
     if (!response.ok) {
         const apiMessage = readApiMessage(response);
-        const reason = apiMessage !== "" ? apiMessage : "erro :" + response.status;
+        const reason = apiMessage !== "" ? apiMessage : "Erro :" + response.status;
         purchaseMessage.textContent = "Não foi possível comprar. " + reason;
         return;
     }
