@@ -179,7 +179,7 @@ async function buyTicket(trip){
     }
 
     if (!response.ok) {
-        const apiMessage = readApiMessage(response);
+        const apiMessage = await readApiMessage(response);
         const reason = apiMessage !== "" ? apiMessage : "Erro :" + response.status;
         purchaseMessage.textContent = "Não foi possível comprar. " + reason;
         return;
